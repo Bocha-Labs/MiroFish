@@ -81,7 +81,7 @@
     "bochaFreshness": "时效性",
     "bochaInclude": "限定域名",
     "bochaExclude": "排除域名",
-    "bochaDomainPlaceholder": "多个域名用 | 或 , 分隔",
+    "bochaDomainPlaceholder": "多个域名用 ｜ 或 , 分隔",
     "bochaSearching": "搜索中...",
     "bochaSearchButton": "联网搜索",
     "bochaAddSelected": "加入现实种子（{count}）",

@@ -81,7 +81,7 @@
     "bochaFreshness": "Freshness",
     "bochaInclude": "Include Domains",
     "bochaExclude": "Exclude Domains",
-    "bochaDomainPlaceholder": "Separate multiple domains with | or ,",
+    "bochaDomainPlaceholder": "Separate multiple domains with ｜ or ,",
     "bochaSearching": "Searching...",
     "bochaSearchButton": "Search Web",
     "bochaAddSelected": "Add to Reality Seeds ({count})",
