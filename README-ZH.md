@@ -85,11 +85,26 @@ MiroFish 致力于打造映射现实的群体智能镜像，通过捕捉个体�
 
 ## 🔄 工作流程
 
+0. **博查联网搜索（Fork增强）**：先搜索实时网页，勾选网页 `summary` 作为 TXT 现实种子导入
 1. **图谱构建**：现实种子提取 & 个体与群体记忆注入 & GraphRAG构建
 2. **环境搭建**：实体关系抽取 & 人设生成 & 环境配置Agent注入仿真参数
 3. **开始模拟**：双平台并行模拟 & 自动解析预测需求 & 动态更新时序记忆
 4. **报告生成**：ReportAgent拥有丰富的工具集与模拟后环境进行深度交互
 5. **深度互动**：与模拟世界中的任意一位进行对话 & 与ReportAgent进行对话
+
+## 🔎 博查 Web Search（Fork增强）
+
+当前 fork 已集成 **Bocha Web Search**，可作为 MiroFish 的前置“现实种子召回”步骤：
+
+- 在首页 `00 / 博查 Web Search` 面板中输入 `query`
+- 可选填写 `BOCHA_API_KEY`、`count`、`freshness`、`include`、`exclude`
+- 搜索结果返回后，勾选需要的网页
+- 每条被勾选网页会把其 `summary` 字段转为 `.txt` 文件，自动加入原有上传区
+- 随后继续输入模拟提示词，后续 Step 1-5 流程保持不变
+
+详细说明见：
+
+- [docs/integrations/bocha-web-search.md](./docs/integrations/bocha-web-search.md)
 
 ## 🚀 快速开始
 
@@ -126,6 +141,15 @@ LLM_MODEL_NAME=qwen-plus
 # 每月免费额度即可支撑简单使用：https://app.getzep.com/
 ZEP_API_KEY=your_zep_api_key
 ```
+
+**可选环境变量（用于 fork 内置的博查联网搜索）：**
+
+```env
+# Bocha Web Search 配置
+BOCHA_API_KEY=your_bocha_api_key
+```
+
+如果未在后端 `.env` 中配置 `BOCHA_API_KEY`，也可以在首页 Step 0 面板中临时填写，仅对当前浏览器会话生效。
 
 #### 2. 安装依赖
 
