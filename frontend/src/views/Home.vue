@@ -128,6 +128,10 @@
           <div class="console-box">
             <!-- 上传区域 -->
             <div class="console-section">
+              <BochaSearchPanel :loading="loading" @append-files="addFiles" />
+            </div>
+
+            <div class="console-section">
               <div class="console-header">
                 <span class="console-label">{{ $t('home.realitySeed') }}</span>
                 <span class="console-meta">{{ $t('home.supportedFormats') }}</span>
@@ -161,6 +165,7 @@
                   <div v-for="(file, index) in files" :key="index" class="file-item">
                     <span class="file-icon">📄</span>
                     <span class="file-name">{{ file.name }}</span>
+                    <span v-if="file.__bochaMeta" class="file-source-tag">{{ $t('home.bochaSeedTag') }}</span>
                     <button @click.stop="removeFile(index)" class="remove-btn">×</button>
                   </div>
                 </div>
@@ -216,6 +221,7 @@ import { ref, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import HistoryDatabase from '../components/HistoryDatabase.vue'
 import LanguageSwitcher from '../components/LanguageSwitcher.vue'
+import BochaSearchPanel from '../components/BochaSearchPanel.vue'
 
 const router = useRouter()
 
@@ -278,7 +284,18 @@ const addFiles = (newFiles) => {
     const ext = file.name.split('.').pop().toLowerCase()
     return ['pdf', 'md', 'txt'].includes(ext)
   })
-  files.value.push(...validFiles)
+
+  validFiles.forEach(file => {
+    const key = file.__bochaMeta?.url || `${file.name}::${file.size}`
+    const exists = files.value.some(existing => {
+      const existingKey = existing.__bochaMeta?.url || `${existing.name}::${existing.size}`
+      return existingKey === key
+    })
+
+    if (!exists) {
+      files.value.push(file)
+    }
+  })
 }
 
 // 移除文件
@@ -763,6 +780,14 @@ const startSimulation = () => {
 .file-name {
   flex: 1;
   margin: 0 10px;
+}
+
+.file-source-tag {
+  font-size: 0.72rem;
+  color: var(--orange);
+  border: 1px solid rgba(255, 69, 0, 0.2);
+  padding: 2px 6px;
+  margin-right: 8px;
 }
 
 .remove-btn {
