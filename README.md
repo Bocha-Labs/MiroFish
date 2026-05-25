@@ -85,11 +85,26 @@ Click the image to watch MiroFish's deep prediction of the lost ending based on 
 
 ## 🔄 Workflow
 
+0. **Bocha Web Search (Fork Extension)**: Search real-time web pages first, then import selected page `summary` fields as TXT reality seeds
 1. **Graph Building**: Seed extraction & Individual/collective memory injection & GraphRAG construction
 2. **Environment Setup**: Entity relationship extraction & Persona generation & Agent configuration injection
 3. **Simulation**: Dual-platform parallel simulation & Auto-parse prediction requirements & Dynamic temporal memory updates
 4. **Report Generation**: ReportAgent with rich toolset for deep interaction with post-simulation environment
 5. **Deep Interaction**: Chat with any agent in the simulated world & Interact with ReportAgent
+
+## 🔎 Bocha Web Search (Fork Extension)
+
+This fork integrates **Bocha Web Search** as a pre-step for collecting reality seeds:
+
+- enter `query` in the homepage `00 / Bocha Web Search` panel
+- optionally provide `BOCHA_API_KEY`, `count`, `freshness`, `include`, and `exclude`
+- select the returned web results you want to use
+- each selected result converts its `summary` field into a `.txt` file and appends it to the existing upload area
+- continue with the normal prompt input and the downstream Step 1-5 workflow unchanged
+
+See the full guide here:
+
+- [docs/integrations/bocha-web-search.md](./docs/integrations/bocha-web-search.md)
 
 ## 🚀 Quick Start
 
@@ -126,6 +141,15 @@ LLM_MODEL_NAME=qwen-plus
 # Free monthly quota is sufficient for simple usage: https://app.getzep.com/
 ZEP_API_KEY=your_zep_api_key
 ```
+
+**Optional Environment Variable (for the fork-integrated Bocha web search):**
+
+```env
+# Bocha Web Search Configuration
+BOCHA_API_KEY=your_bocha_api_key
+```
+
+If `BOCHA_API_KEY` is not configured in the backend `.env`, users can still enter it temporarily in the homepage Step 0 panel for the current browser session.
 
 #### 2. Install Dependencies
 
